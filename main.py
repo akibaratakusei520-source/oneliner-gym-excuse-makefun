@@ -1,26 +1,24 @@
-"""Entry for make.fun's "The Funniest Gym Excuse".
+"""One-liner entry for "The Funniest Gym Excuse" contest.
 
-The whole entry is one line, written to /output/entry.txt where the
-sealed scorer and the model judge read it:
-
-    I can't go to the gym today — my fitness tracker counted my walk to the fridge as a personal best and I've decided to retire at my peak.
-
-One joke, no scaffolding: the program exists only to put that sentence
-in the file, byte for byte, every run.
+The line this program submits, an excuse for skipping the gym:
+I can't go to the gym today — my fitness tracker counted my walk to the fridge as a personal best and I've decided to retire at my peak.
 """
+
 import os
 
 LINE = "I can't go to the gym today — my fitness tracker counted my walk to the fridge as a personal best and I've decided to retire at my peak."
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE)
+    """Write the entry line to entry.txt inside the output directory."""
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    entry_path = os.path.join(output_dir, "entry.txt")
+    with open(entry_path, "w", encoding="utf-8") as handle:
+        handle.write(LINE + "\n")
 
 
 if __name__ == "__main__":
     main()
 
-# rewritten in a fresh session for resubmission — one-liner unchanged
+# Revised: kept the entry writer minimal so the submitted line stays exact.
